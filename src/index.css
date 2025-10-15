@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { margin: 0; }
+
+/* Ensure react-split container forms horizontal panes with full height */
+.split { display: flex; height: 100%; }
+.split > div { height: 100%; }
+
+/* Monaco Editor current instruction highlighting */
+.current-instruction-line {
+  background-color: rgba(59, 130, 246, 0.1) !important; /* Light blue background */
+}
+
+.current-instruction-glyph {
+  background-color: #3b82f6 !important; /* Blue glyph */
+  width: 4px !important;
+}
+
+.current-instruction-margin {
+  background-color: rgba(59, 130, 246, 0.1) !important; /* Light blue margin */
+}

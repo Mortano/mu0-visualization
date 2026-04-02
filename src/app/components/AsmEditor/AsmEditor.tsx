@@ -1,44 +1,38 @@
 import React, { useEffect, useRef } from 'react';
 import * as monaco from 'monaco-editor';
-import { useEmuStore } from '../../state/useEmuStore';
 
-const SAMPLE = `; MU0 sample with labels and data
-Start:  LDA Number1    ; Load first number
-        ADD Number2    ; Add second number
-        STO Result     ; Store result
-        STP            ; Stop
+export type AsmEditorProps = {
+  setSource: (src: string) => void;
+  diagnostics: { line: number; message: string }[];
+  sourceMap: { line: number; address: number }[];
+  instructionStartPc: number;
+  initialSample: string;
+};
 
-; Data definitions
-Number1: DEFW 10       ; First number
-Number2: DEFW 11       ; Second number
-Result:  DEFW 0        ; Result storage`;
-
-export const AsmEditor: React.FC = () => {
+export const AsmEditor: React.FC<AsmEditorProps> = ({
+  setSource, diagnostics, sourceMap, instructionStartPc, initialSample,
+}) => {
   const ref = useRef<HTMLDivElement | null>(null);
   const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
-  const setSource = useEmuStore((s) => s.setSource);
-  const diagnostics = useEmuStore((s) => s.diagnostics);
-  const sourceMap = useEmuStore((s) => s.sourceMap);
-  const instructionStartPc = useEmuStore((s) => s.instructionStartPc);
-  
+  const decorationsRef = useRef<monaco.editor.IEditorDecorationsCollection | null>(null);
 
   useEffect(() => {
     if (!ref.current) return;
     const editor = monaco.editor.create(ref.current, {
-      value: SAMPLE,
+      value: initialSample,
       language: 'plaintext',
       minimap: { enabled: false },
       automaticLayout: true,
       fontSize: 14,
     });
     editorRef.current = editor;
+    decorationsRef.current = editor.createDecorationsCollection([]);
     editor.onDidChangeModelContent(() => {
       setSource(editor.getValue());
     });
     setSource(editor.getValue());
     return () => editor.dispose();
   }, []);
-
 
   useEffect(() => {
     const editor = editorRef.current;
@@ -53,31 +47,23 @@ export const AsmEditor: React.FC = () => {
       endLineNumber: d.line,
       endColumn: 120,
     }));
-    monaco.editor.setModelMarkers(model, 'mu0-asm', markers);
+    monaco.editor.setModelMarkers(model, 'mu-asm', markers);
   }, [diagnostics]);
 
-  // Highlight current instruction based on instructionStartPc
   useEffect(() => {
     const editor = editorRef.current;
     if (!editor || !sourceMap.length) return;
-
-    // Find the line corresponding to the instruction start PC
     const currentLine = sourceMap.find(mapping => mapping.address === instructionStartPc);
-    if (currentLine) {
-      // Remove existing decorations
-      editor.deltaDecorations(editor.getModel()?.getAllDecorations().map(d => d.id) || [], []);
-      
-      // Add new decoration for current line
-      const decoration = {
+    if (decorationsRef.current) {
+      decorationsRef.current.set(currentLine ? [{
         range: new monaco.Range(currentLine.line, 1, currentLine.line, 1),
         options: {
           isWholeLine: true,
           className: 'current-instruction-line',
           glyphMarginClassName: 'current-instruction-glyph',
           marginClassName: 'current-instruction-margin',
-        }
-      };
-      editor.deltaDecorations([], [decoration]);
+        },
+      }] : []);
     }
   }, [instructionStartPc, sourceMap]);
 
@@ -90,5 +76,3 @@ export const AsmEditor: React.FC = () => {
     </div>
   );
 };
-
-

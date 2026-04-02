@@ -1,22 +1,24 @@
 import React, { useState } from 'react';
-import { useEmuStore } from '../../state/useEmuStore';
 
-export const ControlBar: React.FC = () => {
-  const reset = useEmuStore((s) => s.reset);
-  const stepMicro = useEmuStore((s) => s.stepMicro);
-  const assembleAndLoad = useEmuStore((s) => s.assembleAndLoad);
-  const run = useEmuStore((s) => s.run);
-  const pause = useEmuStore((s) => s.pause);
-  const setSpeed = useEmuStore((s) => s.setSpeed);
-  const speedMs = useEmuStore((s) => s.speedMs);
-  const status = useEmuStore((s) => s.status);
+export type ControlBarProps = {
+  reset: () => void;
+  stepMicro: () => void;
+  assembleAndLoad: () => void;
+  run: () => void;
+  pause: () => void;
+  setSpeed: (ms: number) => void;
+  speedMs: number;
+  status: 'idle' | 'running' | 'stopped';
+};
 
+export const ControlBar: React.FC<ControlBarProps> = ({
+  reset, stepMicro, assembleAndLoad, run, pause, setSpeed, speedMs, status,
+}) => {
   const [pressedButton, setPressedButton] = useState<string | null>(null);
 
   const handleButtonClick = (action: () => void, buttonName: string) => {
     setPressedButton(buttonName);
     action();
-    // Reset pressed state after a short delay
     setTimeout(() => setPressedButton(null), 150);
   };
 
@@ -26,31 +28,31 @@ export const ControlBar: React.FC = () => {
 
   return (
     <div className="flex items-center gap-2 p-2 bg-gray-50">
-      <button 
+      <button
         className={`${buttonClasses} ${pressedButton === 'assemble' ? pressedClasses : ''}`}
         onClick={() => handleButtonClick(assembleAndLoad, 'assemble')}
       >
         Assemble & Load
       </button>
-      <button 
+      <button
         className={`${buttonClasses} ${pressedButton === 'reset' ? pressedClasses : ''}`}
         onClick={() => handleButtonClick(reset, 'reset')}
       >
         Reset
       </button>
-      <button 
+      <button
         className={`${buttonClasses} ${pressedButton === 'stepMicro' ? pressedClasses : ''}`}
         onClick={() => handleButtonClick(stepMicro, 'stepMicro')}
       >
         Step µ
       </button>
-      <button 
+      <button
         className={`${buttonClasses} ${pressedButton === 'run' ? pressedClasses : ''} ${activeClasses}`}
         onClick={() => handleButtonClick(run, 'run')}
       >
         Run
       </button>
-      <button 
+      <button
         className={`${buttonClasses} ${pressedButton === 'pause' ? pressedClasses : ''}`}
         onClick={() => handleButtonClick(pause, 'pause')}
       >
@@ -71,5 +73,3 @@ export const ControlBar: React.FC = () => {
     </div>
   );
 };
-
-

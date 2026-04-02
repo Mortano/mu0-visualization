@@ -64,6 +64,7 @@ export const useEmuStore = create<EmuState>((set, get) => ({
         memoryBase: base, 
         memorySlice: emulator.getMemorySlice(base, 64), 
         status: 'idle',
+        currentMicro: undefined, // Clear any active highlights
         sourceMap: res.sourceMap // Ensure sourceMap is preserved
       });
     }

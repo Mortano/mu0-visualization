@@ -190,7 +190,7 @@ export class MU0Emulator {
             }
             break;
           case 0x6: // JNE S (ACC != 0)
-            if ((this.regs.ACC & 0xffff) === 0) {
+            if ((this.regs.ACC & 0xffff) !== 0) {
               this.regs.PC = operand & 0x0fff;
               busValues = {
                 'B-Bus': operand & 0x0fff,

@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
   <diagram name="Page-1" id="oEU875kCqLeqQdECzxb7">
-    <mxGraphModel dx="1005" dy="549" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="819" dy="447" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -14,16 +14,16 @@
           <mxGeometry x="440" y="280" width="80" height="40" as="geometry" />
         </mxCell>
         <mxCell id="Memory" value="Memory" style="rounded=0;whiteSpace=wrap;html=1;hachureGap=4;fontFamily=Courier New;fontSize=16;verticalAlign=top;" parent="1" vertex="1">
-          <mxGeometry x="160" y="40" width="440" height="80" as="geometry" />
+          <mxGeometry x="160" y="10" width="440" height="80" as="geometry" />
         </mxCell>
         <mxCell id="DataOut" value="Data Out" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=16;" parent="1" vertex="1">
-          <mxGeometry x="170" y="90" width="90" height="30" as="geometry" />
+          <mxGeometry x="170" y="60" width="90" height="30" as="geometry" />
         </mxCell>
         <mxCell id="Adress" value="Address" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=16;" parent="1" vertex="1">
-          <mxGeometry x="315" y="90" width="90" height="30" as="geometry" />
+          <mxGeometry x="315" y="60" width="90" height="30" as="geometry" />
         </mxCell>
         <mxCell id="DataIn" value="Data In" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=16;" parent="1" vertex="1">
-          <mxGeometry x="490" y="90" width="90" height="30" as="geometry" />
+          <mxGeometry x="490" y="60" width="90" height="30" as="geometry" />
         </mxCell>
         <mxCell id="Amux" value="A" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;hachureGap=4;fontFamily=Courier New;fontSize=16;verticalAlign=top;" parent="1" vertex="1">
           <mxGeometry x="300" y="160" width="120" height="40" as="geometry" />
@@ -34,8 +34,8 @@
         <object label="" id="Data_out">
           <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#000000;strokeColor=none;" parent="1" edge="1">
             <mxGeometry width="50" height="50" relative="1" as="geometry">
-              <mxPoint x="220" y="236" as="sourcePoint" />
-              <mxPoint x="220" y="120" as="targetPoint" />
+              <mxPoint x="220" y="237" as="sourcePoint" />
+              <mxPoint x="220" y="91" as="targetPoint" />
             </mxGeometry>
           </mxCell>
         </object>
@@ -56,7 +56,7 @@
           </mxCell>
         </object>
         <object label="" id="Amux_out">
-          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" parent="1" edge="1">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" edge="1" target="Adress">
             <mxGeometry width="50" height="50" relative="1" as="geometry">
               <mxPoint x="359.5" y="160" as="sourcePoint" />
               <mxPoint x="359.5" y="120" as="targetPoint" />
@@ -254,7 +254,7 @@
         </object>
         <object label="Data" id="Din_value">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;" vertex="1" parent="1">
-            <mxGeometry x="494.5" y="167" width="70" height="26" as="geometry" />
+            <mxGeometry x="494.5" y="149" width="70" height="26" as="geometry" />
           </mxCell>
         </object>
         <object label="0x0" id="ACC_value">
@@ -279,7 +279,7 @@
         </object>
         <object label="Address" id="Mem_Addr">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;" vertex="1" parent="1">
-            <mxGeometry x="379" y="127" width="70" height="26" as="geometry" />
+            <mxGeometry x="325" y="120" width="70" height="26" as="geometry" />
           </mxCell>
         </object>
         <mxCell id="zPXYpSnS-vtov9o1SmZm-37" value="" style="shape=stencil(rZTBboMwDIafZYdI26ETkLFqx45tp532BilNS9QQR0lo17efQ2Aqo6AVKiEU+yefjfkJoZktmOYkiQpC30iSpBHeMDyGMI6amFnNcxeSB2YEW0seFOsM7PlRbFyDEKrgRjiv0ncSrfAZf9EsB6UQIkDZjnKmI4wJhXuj7wBryp+a6DFJQ0JjiZI7bpo+Q5YkHxfJd4sFLj751pOF0pWzuMDk1DYmdfEf8PJm5PgWLYfBfYld4clQORzdlZNrC586Bae08QrOQYmLe9DeRUw+9HuhGUKGnEazNcv3OwOV2vR3DWpbMPyC8CsLKcNfMPIKmvn/oye0cgkHfvbt/thibDotQQp1RniaTUi7hHgC4nl2Ey+zCcsuoT0/rkHQKYhcgh3zA+YHLIFn8pCZ6m09N9bZcI7XiR8=);whiteSpace=wrap;html=1;rotation=-180;" vertex="1" parent="1">

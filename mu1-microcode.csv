@@ -1,0 +1,47 @@
+Instruction,Opcode,Step,PC_out,ACC_out,SP_out,IR_out,Din_out,Addr_sel,ALU,PC_in,ACC_in,SP_in,Dout_in,IR_in,Din_in,MEMrq,RnW,Description
+FETCH (all),all,F,1,0,0,0,0,A,A+1,1,0,0,0,1,0,1,1,"Bus A=PC → ALU(A+1) → Bus C → PC; Addr=Bus A=PC → memory; memory out → IR"
+LDA,0x0,E1,0,0,0,1,0,B,-,0,0,0,0,0,1,1,1,"Bus B=IR[11:0] → Addr_mux → memory; memory out → Din"
+LDA,0x0,E2,0,0,0,0,1,-,PASS_B,0,1,0,0,0,0,0,-,"Bus B=Din → ALU(PASS_B) → Bus C → ACC"
+STO,0x1,E1,0,1,0,0,0,-,-,0,0,0,1,0,0,0,-,"Bus A=ACC → Dout (no ALU, no memory)"
+STO,0x1,E2,0,0,0,1,0,B,-,0,0,0,0,0,0,1,0,"Bus B=IR[11:0] → Addr_mux → memory; memory data in ← Dout"
+ADD,0x2,E1,0,0,0,1,0,B,-,0,0,0,0,0,1,1,1,"Bus B=IR[11:0] → Addr_mux → memory; memory out → Din"
+ADD,0x2,E2,0,1,0,0,1,-,A+B,0,1,0,0,0,0,0,-,"Bus A=ACC, Bus B=Din → ALU(A+B) → Bus C → ACC"
+SUB,0x3,E1,0,0,0,1,0,B,-,0,0,0,0,0,1,1,1,"Bus B=IR[11:0] → Addr_mux → memory; memory out → Din"
+SUB,0x3,E2,0,1,0,0,1,-,A-B,0,1,0,0,0,0,0,-,"Bus A=ACC, Bus B=Din → ALU(A-B) → Bus C → ACC"
+JMP,0x4,E1,0,0,0,1,0,-,PASS_B,1,0,0,0,0,0,0,-,"Bus B=IR[11:0] → ALU(PASS_B) → Bus C → PC"
+JGE,0x5,E1,0,0,0,1,0,-,PASS_B,1*,0,0,0,0,0,0,-,"Bus B=IR[11:0] → ALU(PASS_B) → Bus C → PC; PC_in only if ACC[15]=0; NOP otherwise"
+JNE,0x6,E1,0,0,0,1,0,-,PASS_B,1*,0,0,0,0,0,0,-,"Bus B=IR[11:0] → ALU(PASS_B) → Bus C → PC; PC_in only if ACC≠0; NOP otherwise"
+STP,0x7,E1,0,0,0,0,0,-,-,0,0,0,0,0,0,0,-,"No signals; emulator sets halted flag"
+CALL,0x8,E1,0,0,1,0,0,-,A-1,0,0,1,0,0,0,0,-,"Bus A=SP → ALU(A-1) → Bus C → SP (masked to 12 bits)"
+CALL,0x8,E2,1,0,0,0,0,-,-,0,0,0,1,0,0,0,-,"Bus A=PC → Dout (return address already incremented by FETCH)"
+CALL,0x8,E3,0,0,1,0,0,A,-,0,0,0,0,0,0,1,0,"Bus A=SP → Addr_mux → memory; memory data in ← Dout"
+CALL,0x8,E4,0,0,0,1,0,-,PASS_B,1,0,0,0,0,0,0,-,"Bus B=IR[11:0] → ALU(PASS_B) → Bus C → PC"
+RETURN,0x9,E1,0,0,1,0,0,A,-,0,0,0,0,0,1,1,1,"Bus A=SP → Addr_mux → memory; memory out → Din"
+RETURN,0x9,E2,0,0,0,0,1,-,PASS_B,1,0,0,0,0,0,0,-,"Bus B=Din → ALU(PASS_B) → Bus C → PC"
+RETURN,0x9,E3,0,0,1,0,0,-,A+1,0,0,1,0,0,0,0,-,"Bus A=SP → ALU(A+1) → Bus C → SP"
+PUSH,0xA,E1,0,0,1,0,0,-,A-1,0,0,1,0,0,0,0,-,"Bus A=SP → ALU(A-1) → Bus C → SP"
+PUSH,0xA,E2,0,1,0,0,0,-,-,0,0,0,1,0,0,0,-,"Bus A=ACC → Dout"
+PUSH,0xA,E3,0,0,1,0,0,A,-,0,0,0,0,0,0,1,0,"Bus A=SP → Addr_mux → memory; memory data in ← Dout"
+POP,0xB,E1,0,0,1,0,0,A,-,0,0,0,0,0,1,1,1,"Bus A=SP → Addr_mux → memory; memory out → Din"
+POP,0xB,E2,0,0,0,0,1,-,PASS_B,0,1,0,0,0,0,0,-,"Bus B=Din → ALU(PASS_B) → Bus C → ACC"
+POP,0xB,E3,0,0,1,0,0,-,A+1,0,0,1,0,0,0,0,-,"Bus A=SP → ALU(A+1) → Bus C → SP"
+LDR,0xC,E1,0,0,0,1,0,B,-,0,0,0,0,0,1,1,1,"Bus B=IR[11:0] → Addr_mux → memory; memory out → Din (load pointer)"
+LDR,0xC,E2,0,0,0,0,1,B,-,0,0,0,0,0,1,1,1,"Bus B=Din → Addr_mux → memory; memory out → Din (dereference pointer)"
+LDR,0xC,E3,0,0,0,0,1,-,PASS_B,0,1,0,0,0,0,0,-,"Bus B=Din → ALU(PASS_B) → Bus C → ACC"
+STR,0xD,E1,0,0,0,1,0,B,-,0,0,0,0,0,1,1,1,"Bus B=IR[11:0] → Addr_mux → memory; memory out → Din (load destination pointer)"
+STR,0xD,E2,0,1,0,0,0,-,-,0,0,0,1,0,0,0,-,"Bus A=ACC → Dout"
+STR,0xD,E3,0,0,0,0,1,B,-,0,0,0,0,0,0,1,0,"Bus B=Din → Addr_mux → memory; memory data in ← Dout"
+MOV_PC,0xE,E1,0,1,0,0,0,-,PASS_A,1,0,0,0,0,0,0,-,"Bus A=ACC → ALU(PASS_A) → Bus C → PC"
+MOV_SP,0xF,E1,0,1,0,0,0,-,PASS_A,0,0,1,0,0,0,0,-,"Bus A=ACC → ALU(PASS_A) → Bus C → SP"
+,,,,,,,,,,,,,,,,
+Notes:,,,,,,,,,,,,,,,,
+"- Bus A sources (PC_out / ACC_out / SP_out): at most one active per step",,,,,,,,,,,,,,,,
+"- Bus B sources (IR_out / Din_out): at most one active per step",,,,,,,,,,,,,,,,
+"- Addr_sel: A = use Bus A as memory address, B = use Bus B as memory address, - = no memory access",,,,,,,,,,,,,,,,
+"- Bus C destinations (PC_in / ACC_in / SP_in): driven by ALU output; at most one active per step",,,,,,,,,,,,,,,,
+"- Dout_in=1: latch Bus A into Dout directly (ALU not used, no Bus C write)",,,,,,,,,,,,,,,,
+"- IR_in / Din_in: latch memory data output; at most one active per step (no mux needed)",,,,,,,,,,,,,,,,
+"- SP is a 12-bit register: SP_in=1 masks result to 0x0FFF; initial SP=0, first PUSH wraps to 0x0FFF",,,,,,,,,,,,,,,,
+"- PC_in=1* (JGE/JNE): conditional; if branch not taken all signals become NOP",,,,,,,,,,,,,,,,
+"- For CALL E3 / PUSH E3 / POP E1 / RETURN E1: SP_out=1 drives Bus A for the address only (ALU idle, no Bus C write)",,,,,,,,,,,,,,,,
+"- Microstep counts (fetch + execute): STP/JMP/JGE/JNE/MOV_PC/MOV_SP = 1+1; LDA/STO/ADD/SUB = 1+2; RETURN/PUSH/POP/LDR/STR = 1+3; CALL = 1+4",,,,,,,,,,,,,,,,

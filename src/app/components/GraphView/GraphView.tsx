@@ -458,21 +458,10 @@ export const GraphView: React.FC = () => {
     <div className="h-full w-full relative">
       <object 
         ref={svgRef}
-        data="/mu0.svg" 
+        data="/mu-vis/mu0.svg" 
         type="image/svg+xml" 
         className="h-full w-full"
       />
-      {micro && (
-        <div className="absolute bottom-2 left-2 bg-white/90 border rounded px-2 py-1 text-xs shadow max-w-xs">
-          <div className="font-semibold mb-1">Microstep {micro.cycleIndex - 1}</div>
-          <div className="font-semibold mb-1">Active Control Signals</div>
-          <div className="space-y-1">
-            {Object.entries(micro.signals).map(([key, value]) => 
-              value && <div key={key} className="text-blue-600 font-mono">{key}</div>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 };

@@ -7,9 +7,9 @@ A web-based interactive visualization tool for understanding the MU0 microproces
 - **Interactive Micro-step Execution**: Step through MU0 instructions one micro-step at a time
 - **Dynamic SVG Highlighting**: Visual highlighting of active components and buses based on control signals
 - **Real-time Register Updates**: Live display of register values (PC, ACC, IR) and bus contents
-- **Assembly Code Editor**: Monaco editor with MU0 assembly language support
-- **Memory Viewer**: Real-time memory content display with current PC highlighting
-- **Control Signal Display**: Shows active control signals for each micro-step
+- **Assembly Code Editor**: Monaco editor with MU0 assembly language support and labels
+- **Memory Viewer**: Real-time memory content display with radix toggle (binary/decimal/hex)
+- **Microinstruction Panel**: Visual display of current execution phase (Fetch/Execute)
 - **Bus Value Tracking**: Displays current values on A-bus, B-bus, and ALU output
 
 ## Architecture
@@ -22,7 +22,8 @@ A web-based interactive visualization tool for understanding the MU0 microproces
 
 ### UI Components (React + TypeScript)
 - **`GraphView`**: Interactive SVG diagram with dynamic highlighting
-- **`RegsMemPanel`**: Register table and memory viewer
+- **`RegsMemPanel`**: Register table and memory viewer with radix toggle
+- **`MicroInstructionPanel`**: Visual microinstruction phase display
 - **`AsmEditor`**: Monaco editor with assembly language support
 - **`ControlBar`**: Run/pause, step controls, and speed adjustment
 
@@ -33,7 +34,7 @@ The MU0 is a simple microprocessor with:
 - **Memory**: 4K word memory with address/data latches
 - **ALU**: Arithmetic Logic Unit supporting ADD, SUB, PASS, A+1, and B modes
 - **Buses**: A-bus (PC/ACC → ALU/Memory), B-bus (IR/Memory → ALU)
-- **Control Signals**: PC_out, ACC_out, IR_out, PC_in, ACC_in, IR_in, MEM_read, MEM_write, ALU modes, multiplexer controls
+- **Control Signals**: PC_out, ACC_out, IR_out, PC_in, ACC_in, IR_in, RnW (read/write), MEMrq (memory request), Asel, Bsel, ALU modes
 
 ## Getting Started
 
@@ -64,9 +65,10 @@ npm run preview
 
 1. **Load Assembly Code**: Write or paste MU0 assembly code in the editor
 2. **Assemble**: Click "Assemble" or use Ctrl/Cmd+Enter to compile
-3. **Step Through**: Use the control buttons to step through micro-steps or instructions
+3. **Step Through**: Use the control buttons to step through micro-steps
 4. **Observe**: Watch the SVG diagram highlight active components and buses
 5. **Monitor**: Check register values and memory contents in the side panels
+6. **View Microsteps**: See current execution phase in the microinstruction panel
 
 ## Supported Instructions
 
@@ -81,11 +83,11 @@ npm run preview
 
 ## Keyboard Shortcuts
 
-- **Space**: Run/Pause execution
+- **F5**: Run/Pause execution
 - **F10**: Step one micro-step
-- **F11**: Step one instruction
 - **Shift+R**: Reset emulator
 - **Ctrl/Cmd+Enter**: Assemble code
+- **Escape**: Pause execution
 
 ## Development
 

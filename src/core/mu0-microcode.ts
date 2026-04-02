@@ -1,42 +1,41 @@
 import { MicroInstruction, Opcode } from './mu0-types';
 
+// Placeholder microcode sequences — not used by the emulator (which hardcodes
+// its control signals directly in MU0Emulator.stepMicro). Kept here for
+// reference / future use.
 export function microcodeFor(op: Opcode): MicroInstruction[] {
-  // Placeholder sequences; real micro-steps to be filled when emulator is implemented
   switch (op) {
     case 'LDA':
       return [
-        { signals: { IR_out: true, Amux_A: true, MEM_addr_latch: true, MEM_read: true } },
+        { signals: { IR_out: true, MEMrq: true, RnW: true } },
         { signals: { ACC_in: true } },
       ];
     case 'STO':
       return [
-        { signals: { PC_out: true, MEM_addr_latch: true } },
-        { signals: { MEM_data_latch: true } },
-        { signals: { MEM_write: true } },
+        { signals: { ACC_out: true, MEMrq: true } },
+        { signals: { IR_out: true, MEMrq: true, RnW: false } },
       ];
     case 'ADD':
       return [
-        { signals: { PC_out: true, MEM_addr_latch: true } },
-        { signals: { MEM_read: true, ALU: 'ADD' } },
-        { signals: { ACC_in: true } },
+        { signals: { IR_out: true, MEMrq: true, RnW: true } },
+        { signals: { ACC_out: true, ALU: 'A+B', ACC_in: true } },
       ];
     case 'SUB':
       return [
-        { signals: { PC_out: true, MEM_addr_latch: true } },
-        { signals: { MEM_read: true, ALU: 'SUB' } },
-        { signals: { ACC_in: true } },
+        { signals: { IR_out: true, MEMrq: true, RnW: true } },
+        { signals: { ACC_out: true, ALU: 'A-B', ACC_in: true } },
       ];
     case 'JMP':
       return [
-        { signals: { IR_out: true, PC_in: true } },
+        { signals: { IR_out: true, PC_in: true, ALU: 'B' } },
       ];
     case 'JGE':
       return [
-        { signals: {} },
+        { signals: { IR_out: true, PC_in: true, ALU: 'B' } },
       ];
     case 'JNE':
       return [
-        { signals: {} },
+        { signals: { IR_out: true, PC_in: true, ALU: 'B' } },
       ];
     case 'STP':
       return [
@@ -44,5 +43,3 @@ export function microcodeFor(op: Opcode): MicroInstruction[] {
       ];
   }
 }
-
-

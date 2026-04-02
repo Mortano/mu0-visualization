@@ -1,0 +1,323 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Page-1" id="oEU875kCqLeqQdECzxb7">
+    <mxGraphModel dx="869" dy="623" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object label="" id="Din_in">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" edge="1" parent="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="580" y="240" as="sourcePoint" />
+              <mxPoint x="580" y="280" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="Addr_out">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#000000;strokeColor=none;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="1" source="Amux">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="359.64" y="149" as="sourcePoint" />
+              <mxPoint x="359.64" y="89" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="PC_in">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" edge="1" parent="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="220" y="360" as="sourcePoint" />
+              <mxPoint x="220" y="320" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="IR_out">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" edge="1" parent="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="479.71" y="322" as="sourcePoint" />
+              <mxPoint x="480" y="476" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="Din_out">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" edge="1" parent="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="579.71" y="322" as="sourcePoint" />
+              <mxPoint x="580" y="476" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="Dout_out">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#000000;strokeColor=none;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="219.70999999999998" y="149" as="sourcePoint" />
+              <mxPoint x="219.70999999999998" y="89" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="ACC" value="ACC" style="rounded=0;whiteSpace=wrap;html=1;hachureGap=4;fontFamily=Courier New;fontSize=16;align=center;verticalAlign=top;spacingTop=-4;" parent="1" vertex="1">
+          <mxGeometry x="90" y="280" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="8D7IDzClr5alQ2NFgFJQ-7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="SP" target="Addr_sel_A">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <object label="SP" id="SP">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;hachureGap=4;fontFamily=Courier New;fontSize=16;verticalAlign=top;spacingTop=-4;" parent="1" vertex="1">
+            <mxGeometry x="270" y="280" width="80" height="40" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="IR" value="IR" style="rounded=0;whiteSpace=wrap;html=1;hachureGap=4;fontFamily=Courier New;fontSize=16;verticalAlign=top;spacingTop=-4;" parent="1" vertex="1">
+          <mxGeometry x="440" y="280" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Memory" value="Memory" style="rounded=0;whiteSpace=wrap;html=1;hachureGap=4;fontFamily=Courier New;fontSize=16;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="160" y="10" width="440" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="DataOut" value="Data Out" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=16;" parent="1" vertex="1">
+          <mxGeometry x="170" y="60" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Adress" value="Address" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=16;" parent="1" vertex="1">
+          <mxGeometry x="315" y="60" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="DataIn" value="Data In" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=16;" parent="1" vertex="1">
+          <mxGeometry x="490" y="60" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Amux" value="A" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;hachureGap=4;fontFamily=Courier New;fontSize=16;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="300" y="160" width="120" height="40" as="geometry" />
+        </mxCell>
+        <object label="" id="Dout_in">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#000000;strokeColor=none;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" edge="1" target="Dout_value">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="220" y="237" as="sourcePoint" />
+              <mxPoint x="220" y="91" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="Addr_mux_A">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" parent="1" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="320" y="240" as="sourcePoint" />
+              <mxPoint x="320" y="200" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="Addr_mux_B">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" parent="1" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="400" y="480" as="sourcePoint" />
+              <mxPoint x="400" y="200" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="ACC_in">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" parent="1" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="130" y="360" as="sourcePoint" />
+              <mxPoint x="130" y="320" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="SP_in">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" parent="1" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="309" y="360" as="sourcePoint" />
+              <mxPoint x="308.5" y="320" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="ALU_A">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" parent="1" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="180" y="480" as="sourcePoint" />
+              <mxPoint x="180" y="440" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="ALU_B">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" parent="1" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="260" y="477" as="sourcePoint" />
+              <mxPoint x="260" y="440" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="IR_in">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" parent="1" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="479" y="240" as="sourcePoint" />
+              <mxPoint x="479" y="280" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="SP_out">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" parent="1" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="310" y="280" as="sourcePoint" />
+              <mxPoint x="310" y="243" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="ACC_out">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" parent="1" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="130" y="280" as="sourcePoint" />
+              <mxPoint x="130" y="244" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="Abus">
+          <mxCell style="endArrow=none;html=1;rounded=0;strokeWidth=8;flowAnimation=0;" parent="1" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="185" y="480" as="sourcePoint" />
+              <mxPoint x="325" y="240" as="targetPoint" />
+              <Array as="points">
+                <mxPoint x="70" y="480" />
+                <mxPoint x="70" y="240" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="Bbus">
+          <mxCell style="endArrow=none;html=1;rounded=0;strokeWidth=8;" parent="1" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="255" y="480" as="sourcePoint" />
+              <mxPoint x="600" y="480" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="Cbus">
+          <mxCell style="group;labelBackgroundColor=default;" parent="1" vertex="1" connectable="0">
+            <mxGeometry x="155" y="360" width="129" height="40" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="zPXYpSnS-vtov9o1SmZm-13" value="" style="endArrow=none;html=1;rounded=0;strokeWidth=8;" parent="Cbus" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="65" y="40" as="sourcePoint" />
+            <mxPoint x="65" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zPXYpSnS-vtov9o1SmZm-14" value="" style="endArrow=none;html=1;rounded=0;strokeWidth=8;" parent="Cbus" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-30" as="sourcePoint" />
+            <mxPoint x="159" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <object label="0" id="Addr_sel_A">
+          <mxCell style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=14;" parent="1" vertex="1">
+            <mxGeometry x="290" y="175" width="60" height="30" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="1" id="Addr_sel_B">
+          <mxCell style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=14;" parent="1" vertex="1">
+            <mxGeometry x="370" y="175" width="60" height="30" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" id="Din_bus">
+          <mxCell style="group" parent="1" vertex="1" connectable="0">
+            <mxGeometry x="474" y="240" width="111" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="zPXYpSnS-vtov9o1SmZm-16" value="" style="endArrow=none;html=1;rounded=0;strokeWidth=8;" parent="Din_bus" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint as="sourcePoint" />
+            <mxPoint x="111" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zPXYpSnS-vtov9o1SmZm-17" value="" style="endArrow=none;html=1;rounded=0;entryX=0.444;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=8;" parent="Din_bus" target="DataIn" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="56" as="sourcePoint" />
+            <mxPoint x="106" y="-50" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <object label="A-Bus" id="Abus_value">
+          <mxCell style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=default;fontFamily=Courier New;" parent="1" vertex="1">
+            <mxGeometry x="66" y="200" width="114" height="30" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="ALU out" id="Cbus_value">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;glass=0;" parent="1" vertex="1">
+            <mxGeometry x="185" y="368" width="70" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="B-Bus" id="Bbus_value">
+          <mxCell style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=default;fontFamily=Courier New;" parent="1" vertex="1">
+            <mxGeometry x="350" y="490" width="114" height="30" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="0x0" id="ACC_value">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;glass=0;" parent="1" vertex="1">
+            <mxGeometry x="95" y="300" width="70" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="0x0" id="SP_value">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;glass=0;" parent="1" vertex="1">
+            <mxGeometry x="275" y="300" width="70" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="0x0" id="IR_value">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;glass=0;" parent="1" vertex="1">
+            <mxGeometry x="445" y="300" width="70" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&amp;amp; 0x0FFF" id="zPXYpSnS-vtov9o1SmZm-34">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;glass=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" parent="1" vertex="1">
+            <mxGeometry x="445" y="331" width="70" height="20" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Address" id="Mem_Addr">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;" parent="1" vertex="1">
+            <mxGeometry x="325" y="120" width="70" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="zPXYpSnS-vtov9o1SmZm-37" value="" style="shape=stencil(rZTBboMwDIafZYdI26ETkLFqx45tp532BilNS9QQR0lo17efQ2Aqo6AVKiEU+yefjfkJoZktmOYkiQpC30iSpBHeMDyGMI6amFnNcxeSB2YEW0seFOsM7PlRbFyDEKrgRjiv0ncSrfAZf9EsB6UQIkDZjnKmI4wJhXuj7wBryp+a6DFJQ0JjiZI7bpo+Q5YkHxfJd4sFLj751pOF0pWzuMDk1DYmdfEf8PJm5PgWLYfBfYld4clQORzdlZNrC586Bae08QrOQYmLe9DeRUw+9HuhGUKGnEazNcv3OwOV2vR3DWpbMPyC8CsLKcNfMPIKmvn/oye0cgkHfvbt/thibDotQQp1RniaTUi7hHgC4nl2Ey+zCcsuoT0/rkHQKYhcgh3zA+YHLIFn8pCZ6m09N9bZcI7XiR8=);whiteSpace=wrap;html=1;rotation=-180;" parent="1" vertex="1">
+          <mxGeometry x="145" y="360" width="150" height="80" as="geometry" />
+        </mxCell>
+        <object label="ALU" id="ALU_op">
+          <mxCell style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=16;" parent="1" vertex="1">
+            <mxGeometry x="190" y="397" width="60" height="30" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="zPXYpSnS-vtov9o1SmZm-39" value="A" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="151" y="414" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zPXYpSnS-vtov9o1SmZm-40" value="B" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="229" y="414" width="60" height="30" as="geometry" />
+        </mxCell>
+        <object label="PC" id="PC">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;hachureGap=4;fontFamily=Courier New;fontSize=16;align=center;verticalAlign=top;spacingTop=-4;" vertex="1" parent="1">
+            <mxGeometry x="180" y="280" width="80" height="40" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" id="PC_out">
+          <mxCell style="shape=flexArrow;endArrow=classic;html=1;rounded=0;hachureGap=4;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=none;fillColor=#000000;" edge="1" parent="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+              <mxPoint x="220" y="280" as="sourcePoint" />
+              <mxPoint x="220" y="244" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="0x0" id="PC_value">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;glass=0;" vertex="1" parent="1">
+            <mxGeometry x="185" y="300" width="70" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Dout" id="8D7IDzClr5alQ2NFgFJQ-8">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;hachureGap=4;fontFamily=Courier New;fontSize=16;align=center;verticalAlign=top;spacingTop=-4;" vertex="1" parent="1">
+            <mxGeometry x="179.5" y="146" width="80" height="40" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="0x0" id="Dout_value">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;glass=0;" vertex="1" parent="1">
+            <mxGeometry x="184.5" y="166" width="70" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Din" id="Din">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;hachureGap=4;fontFamily=Courier New;fontSize=16;verticalAlign=top;spacingTop=-4;" vertex="1" parent="1">
+            <mxGeometry x="540" y="280" width="80" height="40" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="0x0" id="Din_value">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;glass=0;" vertex="1" parent="1">
+            <mxGeometry x="545" y="300" width="70" height="26" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

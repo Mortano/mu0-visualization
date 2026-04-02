@@ -49,8 +49,9 @@ export class MU1Emulator {
     switch (opcode) {
       case 0x4: case 0x5: case 0x6: case 0x7: case 0xE: case 0xF: return 1;
       case 0x0: case 0x1: case 0x2: case 0x3: return 2;
-      case 0x9: case 0xA: case 0xB: case 0xC: case 0xD: return 3;
-      case 0x8: return 4;
+      case 0x9: case 0xB: case 0xD: return 2; // RETURN, POP, STR (combined steps)
+      case 0xA: case 0xC: return 3; // PUSH, LDR
+      case 0x8: return 3; // CALL (combined E3+E4)
       default: return 1;
     }
   }
@@ -249,11 +250,11 @@ export class MU1Emulator {
           this.finishInstruction();
           break;
 
-        // ── CALL S: E1 SP←SP-1, E2 Dout←PC, E3 [SP]←Dout, E4 PC←S ─────
+        // ── CALL S: E1 SP←SP-1, E2 Dout←PC, E3 [SP]←Dout, PC←S ────────
         case 0x8:
           if (step === 0) {
             const oldSP = this.regs.SP;
-            const newSP = this.alu('A-1', oldSP, 0) & 0x0fff;
+            const newSP = this.alu('A-1', oldSP, 0);
             this.regs.SP = newSP;
             busValues = { 'A-Bus': oldSP, 'C-Bus': newSP };
             signals = { SP_out: true, ALU: 'A-1', SP_in: true };
@@ -264,44 +265,38 @@ export class MU1Emulator {
             busValues = { 'A-Bus': retAddr };
             signals = { PC_out: true, Dout_in: true };
             this.microCycle = 3;
-          } else if (step === 2) {
+          } else {
+            // E3: mem[SP]←Dout (A-Bus), PC←S (B-Bus, no conflict)
             const addr = this.regs.SP & 0x0fff;
             this.memory[addr] = this.regs.Dout & 0xffff;
-            busValues = { 'A-Bus': this.regs.SP, 'Addr-Bus': this.regs.SP };
-            mem     = { addr, write: true, value: this.regs.Dout };
-            signals = { SP_out: true, Addr_sel: 'A', MEMrq: true, RnW: false };
-            this.microCycle = 4;
-          } else {
             const dest = operand & 0x0fff;
             this.regs.PC = dest;
-            busValues = { 'B-Bus': dest, 'C-Bus': dest };
-            signals = { IR_out: true, ALU: 'PASS_B', PC_in: true };
+            busValues = { 'A-Bus': this.regs.SP, 'Addr-Bus': this.regs.SP, 'B-Bus': dest, 'C-Bus': dest };
+            mem     = { addr, write: true, value: this.regs.Dout };
+            signals = { SP_out: true, Addr_sel: 'A', MEMrq: true, RnW: false, IR_out: true, ALU: 'PASS_B', PC_in: true };
             this.finishInstruction();
           }
           break;
 
-        // ── RETURN: E1 Din←[SP], E2 PC←Din, E3 SP←SP+1 ─────────────────
+        // ── RETURN: E1 Din←[SP], SP←SP+1; E2 PC←Din ────────────────────
         case 0x9:
           if (step === 0) {
-            const addr = this.regs.SP & 0x0fff;
+            // E1: read [SP]→Din (A-Bus for addr), SP+1→SP (ALU, no conflict)
+            const oldSP = this.regs.SP;
+            const addr = oldSP & 0x0fff;
             const value = this.memory[addr];
             this.regs.Din = value;
-            busValues = { 'A-Bus': this.regs.SP, 'Addr-Bus': this.regs.SP };
+            const newSP = this.alu('A+1', oldSP, 0);
+            this.regs.SP = newSP;
+            busValues = { 'A-Bus': oldSP, 'Addr-Bus': oldSP, 'C-Bus': newSP };
             mem     = { addr, read: true, value };
-            signals = { SP_out: true, Addr_sel: 'A', Din_in: true, MEMrq: true, RnW: true };
+            signals = { SP_out: true, Addr_sel: 'A', Din_in: true, MEMrq: true, RnW: true, ALU: 'A+1', SP_in: true };
             this.microCycle = 2;
-          } else if (step === 1) {
+          } else {
             const retAddr = this.regs.Din;
             this.regs.PC = retAddr;
             busValues = { 'B-Bus': retAddr, 'C-Bus': retAddr };
             signals = { Din_out: true, ALU: 'PASS_B', PC_in: true };
-            this.microCycle = 3;
-          } else {
-            const oldSP = this.regs.SP;
-            const newSP = this.alu('A+1', oldSP, 0) & 0x0fff;
-            this.regs.SP = newSP;
-            busValues = { 'A-Bus': oldSP, 'C-Bus': newSP };
-            signals = { SP_out: true, ALU: 'A+1', SP_in: true };
             this.finishInstruction();
           }
           break;
@@ -310,7 +305,7 @@ export class MU1Emulator {
         case 0xA:
           if (step === 0) {
             const oldSP = this.regs.SP;
-            const newSP = this.alu('A-1', oldSP, 0) & 0x0fff;
+            const newSP = this.alu('A-1', oldSP, 0);
             this.regs.SP = newSP;
             busValues = { 'A-Bus': oldSP, 'C-Bus': newSP };
             signals = { SP_out: true, ALU: 'A-1', SP_in: true };
@@ -331,28 +326,25 @@ export class MU1Emulator {
           }
           break;
 
-        // ── POP: E1 Din←[SP], E2 ACC←Din, E3 SP←SP+1 ───────────────────
+        // ── POP: E1 Din←[SP], SP←SP+1; E2 ACC←Din ──────────────────────
         case 0xB:
           if (step === 0) {
-            const addr = this.regs.SP & 0x0fff;
+            // E1: read [SP]→Din (A-Bus for addr), SP+1→SP (ALU, no conflict)
+            const oldSP = this.regs.SP;
+            const addr = oldSP & 0x0fff;
             const value = this.memory[addr];
             this.regs.Din = value;
-            busValues = { 'A-Bus': this.regs.SP, 'Addr-Bus': this.regs.SP };
+            const newSP = this.alu('A+1', oldSP, 0);
+            this.regs.SP = newSP;
+            busValues = { 'A-Bus': oldSP, 'Addr-Bus': oldSP, 'C-Bus': newSP };
             mem     = { addr, read: true, value };
-            signals = { SP_out: true, Addr_sel: 'A', Din_in: true, MEMrq: true, RnW: true };
+            signals = { SP_out: true, Addr_sel: 'A', Din_in: true, MEMrq: true, RnW: true, ALU: 'A+1', SP_in: true };
             this.microCycle = 2;
-          } else if (step === 1) {
+          } else {
             const val = this.regs.Din;
             this.regs.ACC = val;
             busValues = { 'B-Bus': val, 'C-Bus': val };
             signals = { Din_out: true, ALU: 'PASS_B', ACC_in: true };
-            this.microCycle = 3;
-          } else {
-            const oldSP = this.regs.SP;
-            const newSP = this.alu('A+1', oldSP, 0) & 0x0fff;
-            this.regs.SP = newSP;
-            busValues = { 'A-Bus': oldSP, 'C-Bus': newSP };
-            signals = { SP_out: true, ALU: 'A+1', SP_in: true };
             this.finishInstruction();
           }
           break;
@@ -384,21 +376,18 @@ export class MU1Emulator {
           }
           break;
 
-        // ── STR S: E1 Din←[S], E2 Dout←ACC, E3 [Din]←Dout ─────────────
+        // ── STR S: E1 Din←[S], Dout←ACC; E2 [Din]←Dout ────────────────
         case 0xD:
           if (step === 0) {
+            // E1: read [S]→Din (B-Bus for addr), ACC→Dout (A-Bus, no conflict)
             const value = this.memory[operand & 0x0fff];
             this.regs.Din = value;
-            busValues = { 'B-Bus': operand, 'Addr-Bus': operand };
+            const accVal = this.regs.ACC;
+            this.regs.Dout = accVal;
+            busValues = { 'A-Bus': accVal, 'B-Bus': operand, 'Addr-Bus': operand };
             mem     = { addr: operand, read: true, value };
-            signals = { IR_out: true, Addr_sel: 'B', Din_in: true, MEMrq: true, RnW: true };
+            signals = { IR_out: true, Addr_sel: 'B', Din_in: true, MEMrq: true, RnW: true, ACC_out: true, Dout_in: true };
             this.microCycle = 2;
-          } else if (step === 1) {
-            const val = this.regs.ACC;
-            this.regs.Dout = val;
-            busValues = { 'A-Bus': val };
-            signals = { ACC_out: true, Dout_in: true };
-            this.microCycle = 3;
           } else {
             const destAddr = this.regs.Din & 0x0fff;
             this.memory[destAddr] = this.regs.Dout & 0xffff;
@@ -421,7 +410,7 @@ export class MU1Emulator {
 
         // ── MOV SP: E1 SP←ACC ────────────────────────────────────────────
         case 0xF: {
-          const val = this.regs.ACC & 0x0fff;
+          const val = this.alu('PASS_A', this.regs.ACC, 0);
           this.regs.SP = val;
           busValues = { 'A-Bus': this.regs.ACC, 'C-Bus': val };
           signals = { ACC_out: true, ALU: 'PASS_A', SP_in: true };

@@ -12,11 +12,34 @@ function executeStepsForOpcode(opcode: number): number {
   switch (opcode) {
     case 0x4: case 0x5: case 0x6: case 0x7: case 0xE: case 0xF: return 1;
     case 0x0: case 0x1: case 0x2: case 0x3: return 2;
-    case 0x9: case 0xA: case 0xB: case 0xC: case 0xD: return 3;
-    case 0x8: return 4;
+    case 0x9: case 0xB: case 0xD: return 2; // RETURN, POP, STR (combined steps)
+    case 0xA: case 0xC: return 3; // PUSH, LDR
+    case 0x8: return 3; // CALL (combined E3+E4)
     default: return 1;
   }
 }
+
+const FETCH_MICROCODE = 'IR = mem\u2081\u2086[PC], PC = PC + 1';
+
+// Per-opcode execute microcode, indexed by 0-based execute step
+const EXECUTE_MICROCODE: Record<number, string[]> = {
+  0x0: ['Din = mem\u2081\u2086[S]', 'ACC = Din'],
+  0x1: ['Dout = ACC', 'mem\u2081\u2086[S] = Dout'],
+  0x2: ['Din = mem\u2081\u2086[S]', 'ACC = ACC + Din'],
+  0x3: ['Din = mem\u2081\u2086[S]', 'ACC = ACC \u2212 Din'],
+  0x4: ['PC = S'],
+  0x5: ['PC = S  (if ACC \u2265 0)'],
+  0x6: ['PC = S  (if ACC \u2260 0)'],
+  0x7: ['halt'],
+  0x8: ['SP = SP \u2212 1', 'Dout = PC', 'mem\u2081\u2086[SP] = Dout, PC = S'],
+  0x9: ['Din = mem\u2081\u2086[SP], SP = SP + 1', 'PC = Din'],
+  0xA: ['SP = SP \u2212 1', 'Dout = ACC', 'mem\u2081\u2086[SP] = Dout'],
+  0xB: ['Din = mem\u2081\u2086[SP], SP = SP + 1', 'ACC = Din'],
+  0xC: ['Din = mem\u2081\u2086[S]', 'Din = mem\u2081\u2086[Din]', 'ACC = Din'],
+  0xD: ['Din = mem\u2081\u2086[S], Dout = ACC', 'mem\u2081\u2086[Din] = Dout'],
+  0xE: ['PC = ACC'],
+  0xF: ['SP = ACC'],
+};
 
 export const MicroInstructionPanelMU1: React.FC = () => {
   const currentMicro = useEmu1Store((s) => s.currentMicro);
@@ -40,6 +63,10 @@ export const MicroInstructionPanelMU1: React.FC = () => {
   const completedStep = phase === 'fetch' ? 0 : executeStep + 1;
 
   const instrName = OPCODE_NAMES[opcode] ?? `0x${opcode.toString(16).toUpperCase()}`;
+
+  const microcode = phase === 'fetch'
+    ? FETCH_MICROCODE
+    : (EXECUTE_MICROCODE[opcode]?.[executeStep] ?? '');
 
   return (
     <div className="p-3 text-md">
@@ -69,6 +96,13 @@ export const MicroInstructionPanelMU1: React.FC = () => {
           </React.Fragment>
         ))}
       </div>
+
+      {/* Microcode for current step */}
+      {microcode && (
+        <div className="mt-3 mx-1 px-3 py-2 bg-gray-100 rounded font-mono text-xs text-gray-800 text-center">
+          {microcode}
+        </div>
+      )}
     </div>
   );
 };
